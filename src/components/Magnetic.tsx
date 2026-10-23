@@ -9,6 +9,7 @@ export default function Magnetic({ children, strength = 0.3 }: { children: React
   const sy = useSpring(y, { stiffness: 250, damping: 18, mass: 0.4 })
 
   function onMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const rect = e.currentTarget.getBoundingClientRect()
     x.set((e.clientX - rect.left - rect.width / 2) * strength)
     y.set((e.clientY - rect.top - rect.height / 2) * strength)

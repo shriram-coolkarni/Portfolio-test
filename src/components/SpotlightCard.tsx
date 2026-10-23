@@ -33,7 +33,7 @@ export default function SpotlightCard({
       className={`group relative overflow-hidden rounded-3xl border border-line bg-surface/60 backdrop-blur-xl ${className}`}
     >
       <motion.div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         style={{
           background: border,
           padding: 1,
@@ -43,7 +43,7 @@ export default function SpotlightCard({
         }}
       />
       <motion.div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         style={{ background: fill }}
       />
       <div className="relative h-full">{children}</div>

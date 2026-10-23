@@ -58,7 +58,10 @@ export default function BootScreen({ onComplete }: { onComplete: () => void }) {
 
           <div>
             <div className="mb-3 h-px w-full overflow-hidden bg-line">
-              <div className="h-full bg-gradient-to-r from-accent to-accent-2" style={{ width: `${count}%` }} />
+              <div
+                className="h-full origin-left bg-gradient-to-r from-accent to-accent-2"
+                style={{ transform: `scaleX(${count / 100})` }}
+              />
             </div>
             <div className="flex items-end justify-between">
               <span className="font-mono text-xs text-muted">DevOps / SRE · Pune, IN</span>

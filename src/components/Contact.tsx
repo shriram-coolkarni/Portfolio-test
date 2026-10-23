@@ -56,15 +56,15 @@ export default function Contact() {
               <button
                 onClick={copyEmail}
                 aria-label="Copy email address"
-                className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-bg transition hover:bg-accent-3 sm:h-12 sm:w-12"
+                className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-bg transition hover:bg-accent-3 active:scale-[0.95] sm:h-12 sm:w-12"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={copied ? 'done' : 'copy'}
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
+                    initial={{ scale: 0.8, opacity: 0, filter: 'blur(4px)' }}
+                    animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
+                    exit={{ scale: 0.8, opacity: 0, filter: 'blur(4px)' }}
+                    transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
                   >
                     {copied ? <FiCheck size={18} /> : <FiCopy size={18} />}
                   </motion.span>
@@ -103,7 +103,7 @@ function Pill({
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
       download={download}
-      className="group flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-muted backdrop-blur-md transition hover:border-accent/50 hover:bg-accent/5 hover:text-fg"
+      className="group flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-muted backdrop-blur-md transition hover:border-accent/50 hover:bg-accent/5 hover:text-fg active:scale-[0.97]"
     >
       <span className="text-accent">{icon}</span>
       {label}

@@ -131,7 +131,7 @@ function ProjectCard({ project, index, hue }: { project: Project; index: number;
                 href={project.link}
                 target="_blank"
                 rel="noreferrer"
-                className="group/link flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-xs font-medium text-bg transition hover:bg-accent"
+                className="group/link flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-xs font-medium text-bg transition hover:bg-accent active:scale-[0.97]"
               >
                 Visit live
                 <FiArrowUpRight className="transition group-hover/link:rotate-45" />

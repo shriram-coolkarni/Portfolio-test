@@ -52,7 +52,7 @@ export default function Nav() {
       <div className="flex items-center gap-1 rounded-full border border-line bg-surface/70 p-1.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg font-mono text-xs font-bold text-bg"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg font-mono text-xs font-bold text-bg transition-transform duration-150 ease-out active:scale-[0.95]"
           aria-label="Back to top"
         >
           SK
@@ -63,7 +63,7 @@ export default function Nav() {
               key={link.id}
               onClick={() => scrollTo(link.id)}
               onMouseEnter={() => setHovered(link.id)}
-              className={`relative rounded-full px-2.5 py-2 text-xs transition-colors sm:px-3.5 sm:text-sm ${
+              className={`relative rounded-full px-2.5 py-2 text-xs transition-[color,scale] duration-150 active:scale-[0.97] sm:px-3.5 sm:text-sm ${
                 highlight === link.id ? 'text-fg' : 'text-muted'
               }`}
             >
@@ -71,7 +71,7 @@ export default function Nav() {
                 <motion.span
                   layoutId="nav-pill"
                   className="absolute inset-0 rounded-full bg-white/[0.08]"
-                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  transition={{ type: 'spring', duration: 0.3, bounce: 0 }}
                 />
               )}
               <span className="relative">{link.label}</span>
@@ -80,7 +80,7 @@ export default function Nav() {
         </div>
         <button
           onClick={() => scrollTo('contact')}
-          className="group ml-1 hidden items-center gap-1 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition hover:bg-accent-3 sm:flex"
+          className="group ml-1 hidden items-center gap-1 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition hover:bg-accent-3 active:scale-[0.97] sm:flex"
         >
           Hire me
           <FiArrowUpRight className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

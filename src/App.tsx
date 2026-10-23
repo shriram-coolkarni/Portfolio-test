@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -20,6 +21,9 @@ function App() {
   const [booted, setBooted] = useState(false)
 
   useEffect(() => {
+    // Smooth-scroll hijacking is exactly the kind of motion reduced-motion users opt out of.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true })
     let frameId: number
 
@@ -47,7 +51,8 @@ function App() {
   }, [booted])
 
   return (
-    <>
+    // reducedMotion="user" drops transform animations but keeps opacity fades.
+    <MotionConfig reducedMotion="user">
       <BootScreen onComplete={() => setBooted(true)} />
       <Background />
       {booted && (
@@ -63,7 +68,7 @@ function App() {
           <Footer />
         </main>
       )}
-    </>
+    </MotionConfig>
   )
 }
 

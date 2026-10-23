@@ -21,7 +21,7 @@ export default function Hero() {
 
   const y = useTransform(scrollYProgress, [0, 1], [0, 160])
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
-  const blur = useTransform(scrollYProgress, [0, 0.7], ['blur(0px)', 'blur(10px)'])
+  const blur = useTransform(scrollYProgress, [0, 0.7], ['blur(0px)', 'blur(4px)'])
 
   return (
     <section ref={sectionRef} className="relative flex min-h-[100svh] items-center pb-20 pt-28">
@@ -86,9 +86,9 @@ export default function Hero() {
               <a
                 href="/Shriram_Kulkarni_Resume.pdf"
                 download
-                className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg"
+                className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg transition-transform duration-150 ease-out active:scale-[0.97]"
               >
-                <span className="absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-out-expo group-hover:translate-y-0" />
+                <span className="absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-300 ease-out group-hover:translate-y-0" />
                 <FiDownload className="relative" />
                 <span className="relative">Download résumé</span>
               </a>
@@ -100,7 +100,7 @@ export default function Hero() {
                   e.preventDefault()
                   document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="group flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm text-fg backdrop-blur-md transition hover:border-accent/60 hover:bg-accent/5"
+                className="group flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm text-fg backdrop-blur-md transition hover:border-accent/60 hover:bg-accent/5 active:scale-[0.97]"
               >
                 See my work
                 <FiArrowUpRight className="transition group-hover:rotate-45" />
@@ -137,7 +137,7 @@ export default function Hero() {
         <span>{profile.location}</span>
         <span className="flex items-center gap-2">
           Scroll
-          <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
+          <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
             <FiArrowDown />
           </motion.span>
         </span>
